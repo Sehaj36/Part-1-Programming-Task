@@ -1,0 +1,21 @@
+#include <iostream>
+#include <unistd.h>
+#include <sys/types.h>
+
+int main() {
+    pid_t pid1 = fork();  
+
+    if (pid1 == 0) {  
+        std::cout << "First Fork Child: PID = " << getpid() << ", Parent PID = " << getppid() << std::endl;
+        
+        pid_t pid2 = fork();  
+        if (pid2 == 0) {
+            std::cout << "Second Fork Child: PID = " << getpid() << ", Parent PID = " << getppid() << std::endl;
+        } else {
+            std::cout << "First Fork Parent, Second Fork Parent: PID = " << getpid() << ", Parent PID = " << getppid() << std::endl;
+        }
+    } else {
+        std::cout << "First Fork Parent: PID = " << getpid() << ", Parent PID = " << getppid() << std::endl;
+    }
+    return 0;
+}
